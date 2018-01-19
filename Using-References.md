@@ -36,7 +36,7 @@ class FilePrinter : IPrinter
     }
 }
 
-public static IPrinter LoadPrinter(string xml)
+public static SendConfigApp LoadPrinter(string xml)
 {
     // Create IRuntimeTypeResolver 
     StaticTypeResolver resolver = new StaticTypeResolver();
@@ -45,27 +45,43 @@ public static IPrinter LoadPrinter(string xml)
 
    // Create SuppleXmlDeserializer
    SuppleXmlDeserializer d = new SuppleXmlDeserializer(resolver) // Pass Resolver
-   return d.Deserialize<IPrinter>(xml).UsedPrinter;
+   return d.Deserialize<PrinterAppConfig>(xml);
 }
 
-class SendAppConfig
+class ScheduledPrint
+{
+    public IPrinter Printer { get;}
+    public DateTime PrintTime { get;}
+
+    public PrintingDateTime(IPrinter printer, DateTime printTime)
+    {
+        Printer = printer;
+        PrintTime = printTime;
+    }
+}
+
+class PrinterAppConfig
 {
     public IPrinter[] Printers { get; }
-    public IPrinter UsedPrinter { get; }
+    public ScheduledPrint[] PrintTimes { get; }
 
-    public SendAppConfig(IPrinter[] printers, IPrinter usedPrinter)
+    public PrinterAppConfig(IPrinter[] printers, ScheduledPrint[] printTimes)
     {
         Printers = printers;
-        UsedPrinter = usedPrinter;
+        PrintTimes = printTimes;
     }
 }
 ```
 ```XML
 <SomeClass>
     <Printers>
-        <Printer Name="FirstPrinter" Type="FilePrinter" FilePath="C:\File.txt"/>
-        <Printer Name="SecondPrinter" Type="StringPrinter" StringToWrite="Hello World"/>
+        <Printer RefName="PrintToFile" Type="FilePrinter" FilePath="C:\File.txt"/>
+        <Printer RefName="PrinterHelloWorld" Type="StringPrinter" StringToWrite="Hello World"/>
     </Printers>
-    <UsedPrinter>$FirstPrinter</UsedPrinter>
+    <ScheduledPrints>
+         <ScheduledPrint PrintTime="2018-01-01T11:17:50Z" Printer="$PrinterForFile"/>
+         <ScheduledPrint PrintTime="2018-01-02T11:17:50Z" Printer="$PrinterHelloWorld"/>
+         <ScheduledPrint PrintTime="2018-01-03T11:17:50Z" Printer="$PrinterHelloWorld"/>
+    </ScheduledPrints>
 </SomeClass>
 ```
