@@ -41,3 +41,33 @@ The xml representation - (will print 'Constructor Called!')
 <SomeClass A="AValue" B="BValue"/>
 ```
 
+But if the constructor cannot be called, it will use the setters 
+
+``` C#
+class SomeClass 
+{
+    public string A { get; set;}
+    public string B { get; set;}
+    public string C { get; set; }
+
+    public SomeClass(string a, string b, string c)
+    {
+        A = a;
+        B = b;
+        C = c;
+        Console.WriteLine("Constructor Called!");
+    }
+
+    public SomeClass(){}
+}
+```
+
+The xml representation - (will **not** print 'Constructor Called!')
+``` XML 
+<SomeClass A="AValue" B="BValue"/>
+```
+
+On the other hand, this will print 'Constructor Called!'
+``` XML 
+<SomeClass A="AValue" B="BValue" C="CValue"/>
+```
