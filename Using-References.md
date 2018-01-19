@@ -63,9 +63,9 @@ class ScheduledPrint
 class PrinterAppConfig
 {
     public IPrinter[] Printers { get; }
-    public ScheduledPrint[] PrintTimes { get; }
+    public ScheduledPrint[] ScheduledPrints { get; }
 
-    public PrinterAppConfig(IPrinter[] printers, ScheduledPrint[] printTimes)
+    public PrinterAppConfig(IPrinter[] printers, ScheduledPrint[] scheduledPrints)
     {
         Printers = printers;
         PrintTimes = printTimes;
