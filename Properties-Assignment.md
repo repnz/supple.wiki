@@ -1,5 +1,3 @@
-### Properties Assigning 
-
 You can use Supple to assign properties to the object -  
 
 ```XML
