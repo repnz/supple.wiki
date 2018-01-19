@@ -36,18 +36,6 @@ class FilePrinter : IPrinter
     }
 }
 
-public static PrinterAppConfig LoadPrinter(string xml)
-{
-    // Create IRuntimeTypeResolver 
-    StaticTypeResolver resolver = new StaticTypeResolver();
-    resolver.AddType<FilePrinter>(); // Adds FilePrinter to the static map
-    resolver.AddType<StringPrinter>(); // Adds StringPrinter to the static map
-
-   // Create SuppleXmlDeserializer
-   SuppleXmlDeserializer d = new SuppleXmlDeserializer(resolver) // Pass Resolver
-   return d.Deserialize<PrinterAppConfig>(xml);
-}
-
 class ScheduledPrint
 {
     public IPrinter Printer { get;}
