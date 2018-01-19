@@ -1,4 +1,4 @@
-Supple allows saving objects in a `ReferenceStore`, by using a Name property of objects, for example ->
+Supple allows saving objects in a `ReferenceStore`, by using the `RefName` attribute of xml elements, for example ->
 
 ```C#
 interface IPrinter
