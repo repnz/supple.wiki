@@ -67,9 +67,9 @@ class PrinterAppConfig
         <Printer RefName="PrinterHelloWorld" Type="StringPrinter" StringToWrite="Hello World"/>
     </Printers>
     <ScheduledPrints>
-         <ScheduledPrint PrintTime="2018-01-01T11:17:50Z" Printer="$PrinterForFile"/>
-         <ScheduledPrint PrintTime="2018-01-02T11:17:50Z" Printer="$PrinterHelloWorld"/>
-         <ScheduledPrint PrintTime="2018-01-03T11:17:50Z" Printer="$PrinterHelloWorld"/>
+         <ScheduledPrint PrintTime="2018/01/01 10:00:00" Printer="$PrinterForFile"/>
+         <ScheduledPrint PrintTime="2018/01/02 10:00:00" Printer="$PrinterHelloWorld"/>
+         <ScheduledPrint PrintTime="2018/01/03 10:00:00" Printer="$PrinterHelloWorld"/>
     </ScheduledPrints>
 </PrinterAppConfig>
 ```
