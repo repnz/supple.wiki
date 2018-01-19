@@ -3,7 +3,6 @@ Supple allows saving objects in a `ReferenceStore`, by using a Name property of 
 ```C#
 interface IPrinter
 {
-    string Name { get; }
     void Print();
 }
 
@@ -11,10 +10,9 @@ class StringPrinter : IPrinter
 {
     public string StringToWrite { get; }
 
-    public StringPrinter(string stringToWrite, string name)
+    public StringPrinter(string stringToWrite)
     {
         StringToWrite = stringToWrite;
-        Name = name;
     }
 
     public void Print()
