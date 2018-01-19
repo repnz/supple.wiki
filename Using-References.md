@@ -36,7 +36,7 @@ class FilePrinter : IPrinter
     }
 }
 
-public static SendConfigApp LoadPrinter(string xml)
+public static PrinterAppConfig LoadPrinter(string xml)
 {
     // Create IRuntimeTypeResolver 
     StaticTypeResolver resolver = new StaticTypeResolver();
@@ -53,7 +53,7 @@ class ScheduledPrint
     public IPrinter Printer { get;}
     public DateTime PrintTime { get;}
 
-    public PrintingDateTime(IPrinter printer, DateTime printTime)
+    public ScheduledPrint(IPrinter printer, DateTime printTime)
     {
         Printer = printer;
         PrintTime = printTime;
@@ -73,7 +73,7 @@ class PrinterAppConfig
 }
 ```
 ```XML
-<SomeClass>
+<PrinterAppConfig>
     <Printers>
         <Printer RefName="PrintToFile" Type="FilePrinter" FilePath="C:\File.txt"/>
         <Printer RefName="PrinterHelloWorld" Type="StringPrinter" StringToWrite="Hello World"/>
@@ -83,5 +83,5 @@ class PrinterAppConfig
          <ScheduledPrint PrintTime="2018-01-02T11:17:50Z" Printer="$PrinterHelloWorld"/>
          <ScheduledPrint PrintTime="2018-01-03T11:17:50Z" Printer="$PrinterHelloWorld"/>
     </ScheduledPrints>
-</SomeClass>
+</PrinterAppConfig>
 ```
